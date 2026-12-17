@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/"
+  to = "/landing/LandingPage.html"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=63072000"

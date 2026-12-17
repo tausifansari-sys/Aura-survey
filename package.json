@@ -1,0 +1,13 @@
+{
+  "name": "aura-survey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURA fragrance survey platform - static HTML site",
+  "scripts": {
+    "dev": "serve public --listen 3000 --no-clipboard",
+    "start": "serve public --listen 3000 --no-clipboard"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

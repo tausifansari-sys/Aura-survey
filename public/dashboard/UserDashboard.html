@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — User Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FACC15',
+        'on-accent': '#231B00',
+        'brand-lavender': '#C4B5FD',
+        'brand-purple-bright': '#7C3AED',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#6D28D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBDDFF',
+        'light-on-primary-container': '#250059',
+        'light-secondary': '#625595',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7DEFF',
+        'light-on-secondary-container': '#332664',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FACC15',
+        'light-on-tertiary-container': '#231B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1E1928',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FA',
+        'light-surface-container': '#EFEDF4',
+        'light-surface-container-high': '#E7DEFF',
+        'light-surface-container-highest': '#E4E1E9',
+        'light-on-surface': '#1E1928',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#D3BBFF',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF7',
+        'light-inverse-primary': '#D3BBFF',
+        'light-shadow': '#250059',
+        'light-scrim': '#1E1928',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#CCBEFF',
+        'dark-on-secondary': '#332664',
+        'dark-secondary-container': '#4A3D7C',
+        'dark-on-secondary-container': '#E7DEFF',
+        'dark-tertiary': '#EEC200',
+        'dark-on-tertiary': '#3C2F00',
+        'dark-tertiary-container': '#CEA700',
+        'dark-on-tertiary-container': '#231B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131318',
+        'dark-on-background': '#E4E1E9',
+        'dark-surface': '#131318',
+        'dark-surface-dim': '#131318',
+        'dark-surface-bright': '#39393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#29292F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E4E1E9',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E4E1E9',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#7331DF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Sono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'card-enter': '240ms',
+        'mascot-bounce': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-enter': '0ms',
+        'mascot-bounce': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mascot-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-10 h-10 rounded-DEFAULT bg-light-primary border-2 border-light-on-primary-container border-b-4 flex items-center justify-center text-accent">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-primary tracking-wide">AURA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Home</a>
+          <a href="../register/UserRegistration.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Register</a>
+          <a href="../login/UserLogin.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Login</a>
+          <a href="../survey/FragranceSurvey.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Survey</a>
+          <a href="../dashboard/UserDashboard.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs">Dashboard</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent border-2 border-light-tertiary tabular-nums">
+            <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+            <span id="nav-points" data-design-text-token="mono-md" class="font-mono text-mono-md">200 Pts</span>
+          </span>
+
+          <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).hidden = !document.getElementById(&#39;mobile-nav&#39;).hidden;" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container border-2 border-light-outline-variant">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Mobile Navigation" class="md:hidden border-t-2 border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../landing/LandingPage.html" class="font-label text-label-lg text-light-on-surface-variant">Home</a>
+        <a href="../register/UserRegistration.html" class="font-label text-label-lg text-light-on-surface-variant">Register</a>
+        <a href="../login/UserLogin.html" class="font-label text-label-lg text-light-on-surface-variant">Login</a>
+        <a href="../survey/FragranceSurvey.html" class="font-label text-label-lg text-light-on-surface-variant">Survey</a>
+        <a href="../dashboard/UserDashboard.html" class="font-label text-label-lg text-light-primary">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- User Profile Banner + Mascot -->
+      <section class="rounded-xl bg-light-secondary-container border-2 border-light-outline-variant border-b-4 p-gutter-lg sm:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-gutter-lg text-center sm:text-left">
+          <div class="w-20 h-20 rounded-full bg-light-primary border-2 border-light-on-primary-container flex items-center justify-center text-light-on-primary shrink-0">
+            <span class="font-headline text-display-md" id="profile-initials">ML</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary">My Private Explorer Profile</span>
+              <span id="profile-id" class="font-mono text-mono-md px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">AURA-USR-4821</span>
+            </div>
+            <h1 id="profile-name" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">Maya Lin</h1>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-gutter-md font-body text-body-md text-light-on-surface-variant">
+              <span id="profile-email">maya.lin@gmail.com</span>
+              <span id="profile-phone">Phone: +1 (206) 555-0142</span>
+              <span id="profile-city">Seattle</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-md self-stretch lg:self-auto">
+          <svg width="64" height="72" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aura mascot smiling proudly">
+            <path d="M76 58L68 28L92 42L110 20L128 42L152 28L144 58H76Z" fill="#FACC15" stroke="#1E1928" stroke-width="5" stroke-linejoin="round"></path>
+            <rect x="86" y="58" width="48" height="20" rx="6" fill="#C4B5FD" stroke="#1E1928" stroke-width="5"></rect>
+            <rect x="54" y="78" width="112" height="124" rx="34" fill="#7C3AED" stroke="#1E1928" stroke-width="5"></rect>
+            <rect x="66" y="96" width="88" height="94" rx="24" fill="#C4B5FD"></rect>
+            <circle cx="90" cy="134" r="9" fill="#1E1928"></circle>
+            <circle cx="130" cy="134" r="9" fill="#1E1928"></circle>
+            <path d="M98 152C104 162 116 162 122 152" stroke="#1E1928" stroke-width="5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary">Aura says:</span>
+            <p class="font-body text-body-md text-light-on-surface max-w-xs">&#34;Only you can view your personal profile and points!&#34;</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Stats Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-highlight" data-component-type="card" data-component-variant="filled" class="h-full rounded-lg bg-accent border-2 border-light-tertiary border-b-4 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent">Total Points</span>
+            <span class="material-symbols-outlined text-on-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+          </div>
+          <span id="dash-points" class="font-mono text-display-md text-on-accent tabular-nums">200 Pts</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-accent">Earned through survey participation &amp; completion milestones.</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Completed Surveys</span>
+            <span class="material-symbols-outlined text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment_turned_in</span>
+          </div>
+          <span id="dash-completed" class="font-mono text-display-md text-light-primary tabular-nums">1 / 1</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">AURA Luxury Fragrance Vending Market Survey</p>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Survey Status</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border-2 border-success">
+              <span id="dash-status-pill" data-design-text-token="label-md" class="font-label text-label-md">Completed</span>
+            </span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-light-secondary-container border-2 border-light-outline-variant overflow-hidden">
+            <div id="dash-progress" class="h-full bg-success rounded-full" style="width: 100%;"></div>
+          </div>
+          <footer class="pt-gutter-xs">
+            <a href="../survey/FragranceSurvey.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary border-2 border-light-on-primary-container border-b-4 hover:bg-brand-purple-bright active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Replay Survey</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Achievement Badges & Completion Rewards -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">Achievement Badges &amp; Milestones</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Collect badges as you explore fragrance categories and share vending insights.</p>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">4 / 6 Unlocked</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Unlocked Badge 1 -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary border-b-4 p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent border-2 border-light-tertiary flex items-center justify-center text-on-accent shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-success">Unlocked · +20 Pts</span>
+              <h3 class="font-title text-title-md text-light-on-surface">First Spritz</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Created your AURA explorer profile.</p>
+            </div>
+          </article>
+
+          <!-- Unlocked Badge 2 -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary border-b-4 p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-primary-container border-2 border-light-primary flex items-center justify-center text-light-primary shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-success">Unlocked · +30 Pts</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Scent Explorer</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Shared your favorite fragrance families.</p>
+            </div>
+          </article>
+
+          <!-- Unlocked Badge 3 -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary border-b-4 p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-secondary-container border-2 border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">storefront</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-success">Unlocked · +40 Pts</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Vending Visionary</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Helped design smart perfume kiosks.</p>
+            </div>
+          </article>
+
+          <!-- Unlocked Badge 4 -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary border-b-4 p-gutter-lg flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-DEFAULT bg-accent border-2 border-light-tertiary flex items-center justify-center text-on-accent shrink-0">
+              <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-success">Unlocked · +50 Pts</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Survey Champion</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Completed all 15 survey questions.</p>
+            </div>
+          </article>
+
+          <!-- Locked Badge 5 -->
+          <article class="h-full rounded-lg bg-light-surface-container-low border-2 border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md opacity-80">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined">lock</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Upcoming · Wave 2</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Seasonal Curator</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Join the upcoming winter scent poll.</p>
+            </div>
+          </article>
+
+          <!-- Locked Badge 6 -->
+          <article class="h-full rounded-lg bg-light-surface-container-low border-2 border-light-outline-variant p-gutter-lg flex items-start gap-gutter-md opacity-80">
+            <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-container border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined">lock</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Upcoming · Wave 2</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Golden Nose</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Reach 300 total AURA Points.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var rawUser = localStorage.getItem('aura_user');
+        if (rawUser) {
+          var u = JSON.parse(rawUser);
+          if (u.name) {
+            document.getElementById('profile-name').textContent = u.name;
+            var parts = u.name.split(/\s+/);
+            var ini = parts.map(function (p) { return p.charAt(0).toUpperCase(); }).slice(0, 2).join('');
+            document.getElementById('profile-initials').textContent = ini || 'AU';
+          }
+          if (u.id) document.getElementById('profile-id').textContent = u.id;
+          if (u.email) document.getElementById('profile-email').textContent = u.email;
+          document.getElementById('profile-phone').textContent = u.phone ? 'Phone: ' + u.phone : 'Phone: Not provided';
+          document.getElementById('profile-city').textContent = u.city || 'Seattle';
+        }
+        var pts = localStorage.getItem('aura_points');
+        if (pts !== null) {
+          document.getElementById('nav-points').textContent = pts + ' Pts';
+          document.getElementById('dash-points').textContent = pts + ' Pts';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
