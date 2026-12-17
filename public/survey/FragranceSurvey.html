@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — Interactive Fragrance Survey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FACC15',
+        'on-accent': '#231B00',
+        'brand-lavender': '#C4B5FD',
+        'brand-purple-bright': '#7C3AED',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#6D28D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBDDFF',
+        'light-on-primary-container': '#250059',
+        'light-secondary': '#625595',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7DEFF',
+        'light-on-secondary-container': '#332664',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FACC15',
+        'light-on-tertiary-container': '#231B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1E1928',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FA',
+        'light-surface-container': '#EFEDF4',
+        'light-surface-container-high': '#E7DEFF',
+        'light-surface-container-highest': '#E4E1E9',
+        'light-on-surface': '#1E1928',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#D3BBFF',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF7',
+        'light-inverse-primary': '#D3BBFF',
+        'light-shadow': '#250059',
+        'light-scrim': '#1E1928',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#CCBEFF',
+        'dark-on-secondary': '#332664',
+        'dark-secondary-container': '#4A3D7C',
+        'dark-on-secondary-container': '#E7DEFF',
+        'dark-tertiary': '#EEC200',
+        'dark-on-tertiary': '#3C2F00',
+        'dark-tertiary-container': '#CEA700',
+        'dark-on-tertiary-container': '#231B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131318',
+        'dark-on-background': '#E4E1E9',
+        'dark-surface': '#131318',
+        'dark-surface-dim': '#131318',
+        'dark-surface-bright': '#39393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#29292F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E4E1E9',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E4E1E9',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#7331DF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Sono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'card-enter': '240ms',
+        'mascot-bounce': '450ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-enter': '0ms',
+        'mascot-bounce': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'mascot-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-enter { animation: popIn 240ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Duolingo-Style Survey Progress Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b-2 border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+        <a href="../landing/LandingPage.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Exit survey to home" class="inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant border-b-4 hover:bg-light-secondary-container active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press shrink-0">
+          <span class="material-symbols-outlined">close</span>
+        </a>
+
+        <!-- Gamified Progress Bar -->
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <div class="w-full h-5 rounded-full bg-light-secondary-container border-2 border-light-outline-variant overflow-hidden p-0.5">
+            <div id="progress-fill" class="h-full rounded-full bg-light-primary transition-transform duration-card-enter" style="width: 7%;"></div>
+          </div>
+        </div>
+
+        <!-- Live Step & Points Pill -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="step-counter" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">1 / 15</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent border-2 border-light-tertiary tabular-nums">
+            <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+            <span id="live-points" data-design-text-token="label-md" class="font-mono text-mono-md">20 Pts</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Single-Question Game Stage -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+      <!-- Mascot Reaction Bar -->
+      <div class="flex flex-col sm:flex-row items-center gap-gutter-md bg-light-secondary-container border-2 border-light-outline-variant rounded-xl p-gutter-md">
+        <div id="mascot-container" class="shrink-0">
+          <!-- Dynamic Mascot SVG updated by JS -->
+          <svg id="mascot-svg" width="96" height="108" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aura mascot reacting to your survey progress">
+            <path d="M88 198V224C88 228 82 232 76 232" stroke="#1E1928" stroke-width="7" stroke-linecap="round"></path>
+            <path d="M132 198V224C132 228 138 232 144 232" stroke="#1E1928" stroke-width="7" stroke-linecap="round"></path>
+            <ellipse cx="74" cy="234" rx="12" ry="6" fill="#6D28D9" stroke="#1E1928" stroke-width="3"></ellipse>
+            <ellipse cx="146" cy="234" rx="12" ry="6" fill="#6D28D9" stroke="#1E1928" stroke-width="3"></ellipse>
+            <path id="mascot-arm-l" d="M58 138C36 126 28 108 32 94" stroke="#1E1928" stroke-width="7" stroke-linecap="round"></path>
+            <circle cx="32" cy="92" r="9" fill="#FACC15" stroke="#1E1928" stroke-width="3"></circle>
+            <path id="mascot-arm-r" d="M162 138C182 148 188 164 178 174" stroke="#1E1928" stroke-width="7" stroke-linecap="round"></path>
+            <circle cx="177" cy="175" r="9" fill="#FACC15" stroke="#1E1928" stroke-width="3"></circle>
+            <path d="M76 58L68 28L92 42L110 20L128 42L152 28L144 58H76Z" fill="#FACC15" stroke="#1E1928" stroke-width="4" stroke-linejoin="round"></path>
+            <circle cx="110" cy="18" r="5" fill="#7C3AED" stroke="#1E1928" stroke-width="3"></circle>
+            <rect x="86" y="58" width="48" height="20" rx="6" fill="#C4B5FD" stroke="#1E1928" stroke-width="4"></rect>
+            <rect x="54" y="78" width="112" height="124" rx="34" fill="#7C3AED" stroke="#1E1928" stroke-width="4.5"></rect>
+            <rect x="66" y="96" width="88" height="94" rx="24" fill="#C4B5FD"></rect>
+            <g id="mascot-eyes">
+              <circle cx="90" cy="134" r="9" fill="#1E1928"></circle>
+              <circle cx="130" cy="134" r="9" fill="#1E1928"></circle>
+              <circle cx="93" cy="131" r="3" fill="#FFFFFF"></circle>
+              <circle cx="133" cy="131" r="3" fill="#FFFFFF"></circle>
+            </g>
+            <ellipse cx="77" cy="148" rx="8" ry="5" fill="#FACC15" opacity="0.85"></ellipse>
+            <ellipse cx="143" cy="148" rx="8" ry="5" fill="#FACC15" opacity="0.85"></ellipse>
+            <path id="mascot-mouth" d="M98 152C104 162 116 162 122 152" stroke="#1E1928" stroke-width="4.5" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex-1 rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+          <span id="category-pill" class="font-label text-label-md text-light-primary">Section A · Basic Information</span>
+          <p id="mascot-speech" class="font-body text-body-md text-light-on-surface">&#34;Let&#39;s kick things off! Tap any card below to earn +10 AURA Points.&#34;</p>
+        </div>
+      </div>
+
+      <!-- Question & Interactive Answer Cards -->
+      <section id="question-stage" class="animate-card-enter flex flex-col gap-gutter-lg">
+        <h1 id="question-title" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+          Which age group do you belong to?
+        </h1>
+
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Optional Textarea for Question 15 -->
+        <div id="text-feedback-wrap" hidden class="flex flex-col gap-gutter-xs">
+          <label for="feedback-notes" class="font-label text-label-md text-light-on-surface">Share any extra ideas (optional)</label>
+          <textarea id="feedback-notes" rows="3" placeholder="e.g. I&#39;d love a mini gift-wrap option at airport kiosks!" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none"></textarea>
+        </div>
+      </section>
+
+      <!-- Bottom Action Footer -->
+      <footer class="border-t-2 border-light-outline-variant pt-gutter-lg flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+        <button id="btn-prev" type="button" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-outline-variant border-b-4 hover:bg-light-primary-container active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press disabled:opacity-40 disabled:cursor-not-allowed">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Previous</span>
+        </button>
+
+        <button id="btn-next" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-md sm:px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-light-on-primary-container border-b-4 hover:bg-brand-purple-bright active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press">
+          <span id="btn-next-label" data-design-text-token="label-lg" class="font-label text-label-lg">Next Question</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var QUESTIONS = [
+        // A. Basic Information
+        { cat: 'Section A · Basic Information', q: 'Which age group do you belong to?', speech: '"Let\'s kick things off! Pick your age group for +10 Pts."', mood: 'happy', options: [
+          { label: '18 – 24', sub: 'Gen Z Explorer', icon: 'bolt' },
+          { label: '25 – 34', sub: 'Young Professional', icon: 'auto_awesome' },
+          { label: '35 – 44', sub: 'Established Taste', icon: 'diamond' },
+          { label: '45+', sub: 'Classic Connoisseur', icon: 'workspace_premium' }
+        ]},
+        { cat: 'Section A · Basic Information', q: 'What best describes your occupation?', speech: '"Nice! Knowing your daily vibe helps us place kiosks."', mood: 'happy', options: [
+          { label: 'Student', sub: 'Campus & Study', icon: 'school' },
+          { label: 'Creative / Design', sub: 'Studio & Arts', icon: 'palette' },
+          { label: 'Corporate / Tech', sub: 'Office & Travel', icon: 'laptop_mac' },
+          { label: 'Entrepreneur / Other', sub: 'Flexible Schedule', icon: 'rocket_launch' }
+        ]},
+        { cat: 'Section A · Basic Information', q: 'What kind of city or area do you live in?', speech: '"Almost done with Section A — keep going!"', mood: 'curious', options: [
+          { label: 'Metro City Center', sub: 'Busy downtown hubs', icon: 'location_city' },
+          { label: 'Suburban Area', sub: 'Neighborhood malls', icon: 'home' },
+          { label: 'University Town', sub: 'Vibrant student districts', icon: 'menu_book' },
+          { label: 'Coastal / Resort City', sub: 'Boutique & travel spots', icon: 'beach_access' }
+        ]},
+        // B. Fragrance Habits
+        { cat: 'Section B · Fragrance Habits', q: 'How frequently do you use perfume?', speech: '"Ooh, now the fun scent questions! How often do you spritz?"', mood: 'excited', options: [
+          { label: 'Every single day', sub: 'Part of my daily routine', icon: 'wb_sunny' },
+          { label: 'A few times a week', sub: 'Depending on my mood', icon: 'calendar_today' },
+          { label: 'Special occasions only', sub: 'Evenings & events', icon: 'celebration' },
+          { label: 'Rarely / Exploring', sub: 'Still finding my signature', icon: 'explore' }
+        ]},
+        { cat: 'Section B · Fragrance Habits', q: 'What type of fragrance do you prefer?', speech: '"Mmm! Which scent family makes you smile?"', mood: 'excited', options: [
+          { label: 'Floral & Fresh', sub: 'Rose, jasmine, crisp air', icon: 'spa' },
+          { label: 'Woody & Musky', sub: 'Sandalwood, cedar, amber', icon: 'forest' },
+          { label: 'Sweet & Vanilla', sub: 'Warm gourmand notes', icon: 'bakery_dining' },
+          { label: 'Citrus & Aromatic', sub: 'Bergamot, lemon, herbs', icon: 'eco' }
+        ]},
+        { cat: 'Section B · Fragrance Habits', q: 'What is your preferred perfume price range?', speech: '"Halfway through Fragrance Habits — you\'re crushing it!"', mood: 'happy', options: [
+          { label: 'Under $40', sub: 'Everyday mists & minis', icon: 'savings' },
+          { label: '$40 – $80', sub: 'Accessible designer', icon: 'sell' },
+          { label: '$80 – $150', sub: 'Signature luxury', icon: 'diamond' },
+          { label: '$150+ Luxury', sub: 'Niche & couture', icon: 'crown' }
+        ]},
+        // C. Purchasing Behaviour
+        { cat: 'Section C · Purchasing Behaviour', q: 'Where do you usually purchase perfumes?', speech: '"Where do you usually hunt for your next bottle?"', mood: 'curious', options: [
+          { label: 'Department Stores', sub: 'Beauty counters', icon: 'storefront' },
+          { label: 'Brand Boutiques', sub: 'Flagship experiences', icon: 'shopping_bag' },
+          { label: 'Online Retailers', sub: 'Fast doorstep delivery', icon: 'shopping_cart' },
+          { label: 'Duty-Free / Travel', sub: 'Airport discoveries', icon: 'flight_takeoff' }
+        ]},
+        { cat: 'Section C · Purchasing Behaviour', q: 'How often do you purchase fragrances?', speech: '"You\'re past the halfway mark! Keep that streak glowing."', mood: 'excited', options: [
+          { label: 'Every month', sub: 'Love trying new drops', icon: 'update' },
+          { label: 'Every 3 – 6 months', sub: 'Seasonal refreshes', icon: 'event_repeat' },
+          { label: 'Once a year', sub: 'One trusty signature', icon: 'hourglass_bottom' },
+          { label: 'Only as gifts', sub: 'For friends & family', icon: 'featured_seasonal_and_gifts' }
+        ]},
+        { cat: 'Section C · Purchasing Behaviour', q: 'What influences your purchasing decisions most?', speech: '"What wins your heart before you buy?"', mood: 'curious', options: [
+          { label: 'Scent longevity', sub: 'Lasts all day long', icon: 'schedule' },
+          { label: 'Bottle & brand aesthetics', sub: 'Looks gorgeous on shelf', icon: 'auto_awesome' },
+          { label: 'Friend recommendations', sub: 'Word-of-mouth trust', icon: 'group' },
+          { label: 'Price & sample trials', sub: 'Try before full size', icon: 'science' }
+        ]},
+        // D. Perfume Vending Machines
+        { cat: 'Section D · Perfume Vending Machines', q: 'Would you purchase perfume from an automated vending machine?', speech: '"Big question! What do you think about smart perfume kiosks?"', mood: 'excited', options: [
+          { label: 'Yes, definitely!', sub: 'Love the convenience', icon: 'thumb_up' },
+          { label: 'Yes, for travel-size', sub: 'Great on the go', icon: 'luggage' },
+          { label: 'Maybe, if I can test it', sub: 'Need a scent sample first', icon: 'touch_app' },
+          { label: 'Prefer traditional stores', sub: 'Like in-person help', icon: 'store' }
+        ]},
+        { cat: 'Section D · Perfume Vending Machines', q: 'Where would you prefer these machines?', speech: '"Where should we place the first AURA vending machines?"', mood: 'happy', options: [
+          { label: 'Shopping Malls', sub: 'Weekend hangout spots', icon: 'local_mall' },
+          { label: 'Airports & Train Stations', sub: 'Pre-flight freshen up', icon: 'flight' },
+          { label: 'Hotels & Gyms', sub: 'After workout or check-in', icon: 'fitness_center' },
+          { label: 'University Campuses', sub: 'Between classes', icon: 'school' }
+        ]},
+        { cat: 'Section D · Perfume Vending Machines', q: 'Which payment methods would you prefer?', speech: '"Almost at the finish line! How would you like to pay?"', mood: 'happy', options: [
+          { label: 'Contactless Tap / Apple Pay', sub: 'Instant 1-second tap', icon: 'contactless' },
+          { label: 'Credit / Debit Card', sub: 'Chip or swipe', icon: 'credit_card' },
+          { label: 'QR Code / Mobile Wallet', sub: 'Scan & go', icon: 'qr_code_2' },
+          { label: 'Cash / Coins', sub: 'Traditional bills', icon: 'payments' }
+        ]},
+        { cat: 'Section D · Perfume Vending Machines', q: 'What price would you pay for a small perfume sample?', speech: '"Last question in Section D — you\'re doing amazing!"', mood: 'excited', options: [
+          { label: '$3 – $5', sub: 'Quick pocket spritz', icon: 'toll' },
+          { label: '$6 – $10', sub: '3-day travel vial', icon: 'science' },
+          { label: '$11 – $15', sub: 'Deluxe mini atomizer', icon: 'diamond' },
+          { label: '$15+ for Luxury', sub: 'Rare couture vial', icon: 'crown' }
+        ]},
+        // E. Feedback
+        { cat: 'Section E · Feedback', q: 'What features would you like in an automated perfume vending machine?', speech: '"Final section! Pick your dream kiosk feature."', mood: 'cheering', options: [
+          { label: 'Free scent-strip tester', sub: 'Smell before buying', icon: 'air' },
+          { label: 'AI scent quiz recommender', sub: 'Match my mood', icon: 'psychology' },
+          { label: 'Touchscreen note explorer', sub: 'See top & base notes', icon: 'touch_app' },
+          { label: 'Custom mini bottle engraving', sub: 'Personalize my gift', icon: 'edit' }
+        ]},
+        { cat: 'Section E · Feedback', q: 'Any additional suggestions for AURA?', speech: '"Last step! Pick a quick vibe or write your own idea for +50 Bonus Pts!"', mood: 'cheering', isLast: true, options: [
+          { label: 'Eco-friendly refill pods', sub: 'Sustainable packaging', icon: 'recycling' },
+          { label: '24/7 nightlife locations', sub: 'Clubs & concert venues', icon: 'nightlife' },
+          { label: 'Seasonal limited scents', sub: 'Rotating curated drops', icon: 'ac_unit' },
+          { label: 'Looks great as-is!', sub: 'Ready to try AURA', icon: 'favorite' }
+        ]}
+      ];
+
+      var currentIdx = 0;
+      var answers = {};
+      var basePoints = 20;
+
+      try {
+        var savedPts = parseInt(localStorage.getItem('aura_points') || '20', 10);
+        if (!isNaN(savedPts) && savedPts >= 20) basePoints = 20;
+      } catch (e) {}
+
+      var elProgress = document.getElementById('progress-fill');
+      var elStep = document.getElementById('step-counter');
+      var elLivePts = document.getElementById('live-points');
+      var elCat = document.getElementById('category-pill');
+      var elSpeech = document.getElementById('mascot-speech');
+      var elQ = document.getElementById('question-title');
+      var elGrid = document.getElementById('options-grid');
+      var elFeedbackWrap = document.getElementById('text-feedback-wrap');
+      var elBtnPrev = document.getElementById('btn-prev');
+      var elBtnNext = document.getElementById('btn-next');
+      var elBtnNextLabel = document.getElementById('btn-next-label');
+      var elStage = document.getElementById('question-stage');
+      var elEyes = document.getElementById('mascot-eyes');
+      var elMouth = document.getElementById('mascot-mouth');
+
+      function updateMascot(mood) {
+        if (mood === 'excited' || mood === 'cheering') {
+          elEyes.innerHTML = '<path d="M82 134C86 126 94 126 98 134" stroke="#1E1928" stroke-width="4.5" stroke-linecap="round"/><path d="M122 134C126 126 134 126 138 134" stroke="#1E1928" stroke-width="4.5" stroke-linecap="round"/>';
+          elMouth.setAttribute('d', 'M95 150C102 165 118 165 125 150Z');
+          elMouth.setAttribute('fill', '#FACC15');
+        } else if (mood === 'curious') {
+          elEyes.innerHTML = '<circle cx="90" cy="134" r="9" fill="#1E1928"/><circle cx="130" cy="131" r="10" fill="#1E1928"/><circle cx="93" cy="131" r="3" fill="#FFFFFF"/><circle cx="133" cy="127" r="3.5" fill="#FFFFFF"/>';
+          elMouth.setAttribute('d', 'M100 155C107 159 113 159 120 153');
+          elMouth.setAttribute('fill', 'none');
+        } else {
+          elEyes.innerHTML = '<circle cx="90" cy="134" r="9" fill="#1E1928"/><circle cx="130" cy="134" r="9" fill="#1E1928"/><circle cx="93" cy="131" r="3" fill="#FFFFFF"/><circle cx="133" cy="131" r="3" fill="#FFFFFF"/>';
+          elMouth.setAttribute('d', 'M98 152C104 162 116 162 122 152');
+          elMouth.setAttribute('fill', 'none');
+        }
+      }
+
+      function renderQuestion() {
+        var item = QUESTIONS[currentIdx];
+        var total = QUESTIONS.length;
+        var pct = Math.round(((currentIdx + 1) / total) * 100);
+        elProgress.style.width = pct + '%';
+        elStep.textContent = (currentIdx + 1) + ' / ' + total;
+        elCat.textContent = item.cat;
+        elSpeech.textContent = item.speech;
+        elQ.textContent = item.q;
+        updateMascot(item.mood);
+
+        var earned = basePoints + (Object.keys(answers).length * 10);
+        elLivePts.textContent = earned + ' Pts';
+
+        elFeedbackWrap.hidden = !item.isLast;
+        elBtnPrev.disabled = currentIdx === 0;
+        elBtnNextLabel.textContent = item.isLast ? 'Finish & Claim +50 Pts' : 'Next Question';
+
+        elStage.classList.remove('animate-card-enter');
+        void elStage.offsetWidth;
+        elStage.classList.add('animate-card-enter');
+
+        elGrid.innerHTML = '';
+        item.options.forEach(function (opt, idx) {
+          var isSelected = answers[currentIdx] === opt.label;
+          var card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('data-component-id', isSelected ? 'card-interactive-2' : 'card-interactive');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = isSelected
+            ? 'h-full rounded-lg bg-light-primary-container border-2 border-light-primary border-b-4 p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press'
+            : 'h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-light-secondary-container hover:border-light-primary active:translate-y-0.5 active:border-b-2 transition-transform duration-press ease-press';
+
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+              '<span class="w-12 h-12 rounded-DEFAULT ' + (isSelected ? 'bg-light-primary text-light-on-primary' : 'bg-light-secondary-container text-light-primary') + ' border-2 border-light-outline-variant flex items-center justify-center shrink-0">' +
+                '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">' + opt.icon + '</span>' +
+              '</span>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span data-design-text-token="title-md" class="font-title text-title-md ' + (isSelected ? 'text-light-on-primary-container' : 'text-light-on-surface') + '">' + opt.label + '</span>' +
+                '<span data-design-text-token="body-md" class="font-body text-body-md ' + (isSelected ? 'text-light-on-primary-container' : 'text-light-on-surface-variant') + '">' + opt.sub + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="material-symbols-outlined ' + (isSelected ? 'text-light-primary' : 'text-light-outline') + '" style="font-variation-settings: \'FILL\' ' + (isSelected ? '1' : '0') + ';" aria-hidden="true">' + (isSelected ? 'check_circle' : 'radio_button_unchecked') + '</span>';
+
+          function selectOption() {
+            answers[currentIdx] = opt.label;
+            elSpeech.textContent = '"Awesome choice! +10 AURA Points locked in."';
+            updateMascot('excited');
+            renderQuestion();
+          }
+
+          card.addEventListener('click', selectOption);
+          card.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectOption();
+            }
+          });
+          elGrid.appendChild(card);
+        });
+      }
+
+      elBtnPrev.addEventListener('click', function () {
+        if (currentIdx > 0) {
+          currentIdx--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener('click', function () {
+        if (!answers[currentIdx]) {
+          answers[currentIdx] = QUESTIONS[currentIdx].options[0].label;
+        }
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx++;
+          renderQuestion();
+        } else {
+          var finalPoints = 200;
+          var writtenFeedback = (document.getElementById('feedback-notes') && document.getElementById('feedback-notes').value.trim()) || '';
+          try {
+            var rawUser = localStorage.getItem('aura_user');
+            var userObj = rawUser ? JSON.parse(rawUser) : { id: 'AURA-USR-4821' };
+            var submissionRecord = {
+              userId: userObj.id || 'AURA-USR-4821',
+              questions: QUESTIONS.map(function (item) { return item.q; }),
+              selectedAnswers: answers,
+              writtenFeedback: writtenFeedback,
+              submissionDate: new Date().toISOString().slice(0, 10),
+              completionStatus: 'Completed'
+            };
+            localStorage.setItem('aura_points', String(finalPoints));
+            localStorage.setItem('aura_survey_completed', 'true');
+            localStorage.setItem('aura_answers', JSON.stringify(answers));
+            localStorage.setItem('aura_last_submission', JSON.stringify(submissionRecord));
+          } catch (e) {}
+          window.location.href = '../thank-you/ThankYouCelebration.html';
+        }
+      });
+
+      renderQuestion();
+    })();
+  </script>
+
+
+</body></html>
